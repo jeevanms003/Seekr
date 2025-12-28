@@ -9,7 +9,8 @@ public class DriveSearchTask implements Runnable {
     public DriveSearchTask(String drivePath, String fileName) {
         this.drivePath = drivePath;
         this.fileName = fileName;
-        this.command = CommandFactory.getWhereCommand();
+        // Request the "where" command flyweight from the factory
+        this.command = CommandFactory.getCommand("where");
     }
 
     @Override
